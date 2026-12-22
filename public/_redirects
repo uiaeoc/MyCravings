@@ -1,0 +1,3 @@
+# Cloudflare Pages / Netlify: send every unknown path to the SPA shell
+# so React Router can handle routes like /carts/sent or /u/sara on refresh.
+/*    /index.html   200

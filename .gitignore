@@ -1,0 +1,43 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+
+# Local environment (NEVER commit secrets)
+.env
+.env.local
+.env.*.local
+.env.*
+!.env.example
+
+# Secrets and keys
+*.pem
+*.key
+*.p12
+*.keystore
+service-account*.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+
+# Supabase CLI temp
+supabase/.temp
+supabase/.branches
+
+# Tooling / local cache
+.freebuff
+.vercel
+.netlify
+*.tsbuildinfo
+
+# Coverage
+coverage
