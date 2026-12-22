@@ -10,6 +10,7 @@ import { Input, PasswordInput } from '@/components/ui/Input';
 import { useAuth } from '@/contexts/AuthContext';
 import { useToast } from '@/contexts/ToastContext';
 import { mapAuthError } from '@/lib/auth';
+import { appUrl } from '@/lib/redirect';
 import { supabase } from '@/lib/supabase';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -77,7 +78,7 @@ export function ResetPasswordPage() {
     setResending(true);
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(clean, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: appUrl('/reset-password'),
       });
       if (error) {
         setResendError(mapAuthError(error, t));

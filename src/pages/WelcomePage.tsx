@@ -24,6 +24,7 @@ import { Input, PasswordInput } from '@/components/ui/Input';
 import { useAuth } from '@/contexts/AuthContext';
 import { mapAuthError, signInWithIdentifier } from '@/lib/auth';
 import { USERNAME_PATTERN } from '@/lib/constants';
+import { appUrl } from '@/lib/redirect';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 
@@ -221,7 +222,7 @@ export function WelcomePage() {
         password,
         options: {
           data: { username: cleanUsername },
-          emailRedirectTo: `${window.location.origin}/`,
+          emailRedirectTo: appUrl('/'),
         },
       });
       if (error) {
@@ -255,7 +256,7 @@ export function WelcomePage() {
     try {
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
-        options: { redirectTo: `${window.location.origin}/` },
+        options: { redirectTo: appUrl('/') },
       });
       if (error) {
         setBanner(mapAuthError(error, t));
@@ -281,7 +282,7 @@ export function WelcomePage() {
     setForgotSending(true);
     try {
       const { error } = await supabase.auth.resetPasswordForEmail(cleanEmail, {
-        redirectTo: `${window.location.origin}/reset-password`,
+        redirectTo: appUrl('/reset-password'),
       });
       if (error) {
         setForgotError(mapAuthError(error, t));
